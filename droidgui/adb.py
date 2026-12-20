@@ -4,6 +4,7 @@ import re
 import shlex
 import subprocess
 from dataclasses import dataclass
+from .diagnostics import connection_guidance
 from .errors import AdbError, CommandTimeout, Disconnected, SelectionError, Unauthorized
 
 log = logging.getLogger("droidgui")
@@ -80,7 +81,7 @@ def select(serial: str | None, adb: str, timeout: float) -> Transport:
         if serial is None or serial == d.serial
     ]
     if not matches:
-        raise Disconnected("No matching device; check adb devices")
+        raise Disconnected(connection_guidance())
     if len(matches) != 1:
         raise SelectionError("Multiple devices; pass an explicit serial to connect")
     d = matches[0]
