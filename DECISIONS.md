@@ -1,0 +1,7 @@
+Independent standard-library core. No Android server or root. Optional OpenCV vision. Separate release site, never a remote device control surface.
+
+# Architecture
+
+Public module → device.Device → adb.Transport → serial-scoped Platform Tools. One bounded process per command trades latency for isolation and easy recovery. exec-out preserves binary PNG. The built-in UI Automator dump is slower than a resident instrumentation server but avoids APK deployment. ui.py flattens nested XML with identity checks before coordinate actions. Empty trees are errors. Only explicit waits poll observations; actions never auto-retry. vision.py lazily loads OpenCV and NumPy for multi-scale squared-difference search; absolute error also works on flat templates. Browser documentation does not access devices.
+
+Research: https://developer.android.com/tools/adb , https://developer.android.com/training/testing/other-components/ui-automator , https://developer.android.com/guide/topics/ui/accessibility/service , AOSP services/core/java/com/android/server/input/InputShellCommand.java (key maps and %s), openatx/uiautomator2 __init__.py and AirtestProject/Airtest core/android/adb.py (dump and capture tradeoffs), https://github.com/senzhk/ADBKeyBoard , https://docs.opencv.org/4.0.0/d4/dc6/tutorial_py_template_matching.html , https://packaging.python.org/en/latest/tutorials/packaging-projects/ and https://docs.pytest.org/en/stable/how-to/mark.html . No reference library code required.

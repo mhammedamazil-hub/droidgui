@@ -1,0 +1,9 @@
+# Security and limitations
+
+Use a trusted host, adb binary and dedicated unlocked test device with synthetic data. Never expose adb over an open port. DroidGUI does not enable tcpip, pair automatically or launch a listener. Use USB or Android's paired wireless debugging; the library cannot attest to the security of an arbitrary destination. Turn debugging off after testing.
+
+Arguments are passed without a host shell and device shell values are quoted. This prevents shell interpretation, not observation by host process monitors. Text and URLs can appear in argv, Android logs or application history. Never send credentials. Screenshots and XML can include private content. UI dumps use randomized temporary names in /data/local/tmp with exit cleanup; abrupt loss may leave files. Protect saved artifacts. Only consume trusted XML and images.
+
+ADB Keyboard is an optional third-party IME, not part of this package. Keyboard access and broadcast injection are sensitive. Base64 is not encryption or authentication. Use only on an isolated lab device, verify the keyboard source and signing identity, manually select it in input settings, then restore the original keyboard and disable or uninstall the test IME. Broadcast completion is not proof of insertion. No companion was built: no Android SDK here, and a new IME needs separate signing, permission design and device review.
+
+This version assumes modern Platform Tools and Android shell commands. No guaranteed API level, multi-display, multi-touch or protected-content support. PNG envelope checks do not validate every pixel. A fresh screen capture is used for coordinate validation; rotation or layout can still race a tap. Double taps depend on process startup and device timing. Drag uses input draganddrop, unavailable on some versions. OEM key maps, accessibility, consent dialogs and policy vary. Use one controller per device and verify meaningful effects.

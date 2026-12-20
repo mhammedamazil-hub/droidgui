@@ -1,0 +1,3 @@
+include *.md AI.MD LICENSE
+recursive-include examples *.py
+recursive-include tests *.py

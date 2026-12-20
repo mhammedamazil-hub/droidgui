@@ -1,0 +1,1 @@
+1. Research and build serial-bound ADB, input and observation. 2. Add selectors, verification and optional vision. 3. Test with subprocess fixtures. 4. Package, install and provide downloadable artifacts and reference.
